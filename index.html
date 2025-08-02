@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #0abab5;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+        }
+        .payment-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e1e5eb;
+        }
+        .payment-btn {
+            background: linear-gradient(to right, #0abab5, #089c99);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            margin: 25px 0 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(10, 186, 181, 0.2);
+        }
+        .payment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px rgba(10, 186, 181, 0.3);
+        }
+        .payment-btn:active {
+            transform: translateY(0);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-control {
+            width: 92%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        .form-control:focus {
+            border-color: #0abab5;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(10, 186, 181, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .instructions {
+            margin-top: 40px;
+            border-top: 1px solid #e1e5eb;
+            padding-top: 25px;
+        }
+        .instruction-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e1e5eb;
+        }
+        h2 {
+            color: #0abab5;
+            font-size: 22px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h3 {
+            color: #333;
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .min-amount {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            color: #e74c3c;
+            background-color: #fdecea;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        .success-message {
+            color: #27ae60;
+            background-color: #e8f5e9;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .payment-method-tag {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .mpesa-tag {
+            background-color: #0abab5;
+            color: white;
+        }
+        .airtel-tag {
+            background-color: #e61610;
+            color: white;
+        }
+        .we-accept-label {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>MAKE PAYMENT</h1>
+        <p>Secure and fast payment options</p>
+    </div>
+    
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+    
+    <div class="payment-container">
+        <form id="paymentForm">
+            <div class="we-accept-label">We Accept:</div>
+            <div class="payment-methods">
+                <span class="payment-method-tag mpesa-tag">M-PESA</span>
+                <span class="payment-method-tag mpesa-tag">M-PESA TILL</span>
+                <span class="payment-method-tag mpesa-tag">M-PESA PAYBILL</span>
+                <span class="payment-method-tag airtel-tag">AIRTEL MONEY</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="amount">Enter Amount (KES)</label>
+                <input type="number" id="amount" required class="form-control" placeholder="Minimum 50 KES">
+                <p class="min-amount">Minimum deposit: 50 KES</p>
+            </div>
+            <button type="submit" class="payment-btn">CONFIRM PAYMENT</button>
+        </form>
+    </div>
+
+    <div class="instructions">
+        <h2>Payment Instructions</h2>
+        
+        <div class="instruction-box">
+            <h3>How to pay via M-Pesa App:</h3>
+            <ol>
+                <li>Click the "CONFIRM PAYMENT" button above</li>
+                <li>Enter your phone number when prompted</li>
+                <li>Check your phone for an M-Pesa push notification</li>
+                <li>Enter your M-Pesa PIN to complete the payment</li>
+                <li>You'll receive a confirmation message</li>
+            </ol>
+        </div>
+
+        <div class="instruction-box">
+            <h3>How to pay via Paybill:</h3>
+            <ol>
+                <li>Go to M-Pesa menu on your phone</li>
+                <li>Select "Lipa na M-Pesa"</li>
+                <li>Select "Paybill"</li>
+                <li>Enter Business Number: <strong>4084333</strong></li>
+                <li>Enter Account Number: <strong>1433421</strong></li>
+                <li>Enter the amount you want to pay</li>
+                <li>Enter your M-Pesa PIN and confirm</li>
+                <li>You'll receive a confirmation message</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const amountInput = document.getElementById('amount');
+            const amount = parseInt(amountInput.value);
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Hide previous messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Validate amount
+            if (isNaN(amount) || amount < 50) {
+                errorMessage.textContent = 'Minimum deposit amount is 50 KES. Please enter a higher amount.';
+                errorMessage.style.display = 'block';
+                amountInput.focus();
+                return;
+            }
+            
+            // If validation passes, proceed with payment
+            payWithMpesa(amount);
+        });
+        
+        function payWithMpesa(amount) {
+            const handler = PaystackPop.setup({
+                key: 'pk_live_5228154f9d26a89f33933b17b3b582ae570f0d9f',
+                email: 'customer@gmail.com',
+                amount: amount * 100,
+                currency: 'KES',
+                channels: ['mobile_money'],
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: "Payment Method",
+                            variable_name: "payment_method",
+                            value: "M-Pesa"
+                        }
+                    ]
+                },
+                callback: function(response) {
+                    document.getElementById('successMessage').textContent = 
+                        'Payment successful! Reference: ' + response.reference;
+                    document.getElementById('successMessage').style.display = 'block';
+                },
+                onClose: function() {
+                    // User closed the payment modal
+                }
+            });
+            handler.openIframe();
+        }
+    </script>
+</body>
+</html>
